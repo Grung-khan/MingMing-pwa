@@ -1,0 +1,1 @@
+const a={Easy:1,Moderate:3,Hard:5},r={1:"Easy",3:"Moderate",5:"Hard"};function e(r){return a[r]??3}export{r as D,e as g};
