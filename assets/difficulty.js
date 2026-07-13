@@ -1,1 +1,1 @@
-const a={Easy:1,Moderate:3,Hard:5},r={1:"Easy",3:"Moderate",5:"Hard"};function e(r){return a[r]??3}export{r as D,e as g};
+const difficultyToScore={Easy:1,Moderate:3,Hard:5},scoreToDifficulty={1:"Easy",3:"Moderate",5:"Hard"};function getDifficultyScore(o){return difficultyToScore[o]??3}export{scoreToDifficulty as D,getDifficultyScore as g};

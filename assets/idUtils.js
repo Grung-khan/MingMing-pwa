@@ -1,1 +1,1 @@
-function t(t){if("number"==typeof t)return t;const r=Number(t);if(!isNaN(r)&&String(r)===String(t).trim())return r;let e=0;for(let r=0;r<t.length;r++)e=(e<<5)-e+t.charCodeAt(r),e&=e;return Math.abs(e)}export{t as h};
+function hashToId(t){if("number"==typeof t)return t;const r=Number(t);if(!isNaN(r)&&String(r)===String(t).trim())return r;let e=0;for(let r=0;r<t.length;r++)e=(e<<5)-e+t.charCodeAt(r),e&=e;return Math.abs(e)}export{hashToId as h};

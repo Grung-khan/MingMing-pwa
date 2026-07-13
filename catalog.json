@@ -179,6 +179,36 @@
       "isDownloaded": true,
       "status": "downloaded",
       "files": ["uptodate.db", "uptodate-medical-library.db"]
+    },
+    {
+      "id": "radref-pathology",
+      "name": "RadRef Pathology",
+      "display_name": "RadRef Pathology",
+      "category": "libraries",
+      "description": "Radiology reference pathology library — 3,180 articles",
+      "version": "local",
+      "size": 83161088,
+      "size_bytes": 83161088,
+      "storage_path": "local-databases/radref-pathology/radref-pathology.db",
+      "tags": ["radiology", "pathology", "library", "reference"],
+      "subscription_tier": "free",
+      "requiredSubscription": "free",
+      "is_featured": false,
+      "isFeatured": false,
+      "thumbnail_url": null,
+      "thumbnailUrl": null,
+      "releaseDate": "2026-01-01T00:00:00.000Z",
+      "lastUpdated": "2026-01-01T00:00:00.000Z",
+      "content_count": 3180,
+      "contentCount": 3180,
+      "md5": "local",
+      "remoteUrl": "local-databases/radref-pathology/radref-pathology.db",
+      "type": "library",
+      "installed": true,
+      "downloaded": true,
+      "isDownloaded": true,
+      "status": "downloaded",
+      "files": ["radref-pathology.db"]
     }
   ]
 }

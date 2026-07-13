@@ -1084,9 +1084,23 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: var(--bg-secondary);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        background: var(--bg-primary);
+      }
+      /* Force opaque header for themes with transparent --bg-secondary */
+      [data-theme="biohazard"] header,
+      [data-theme="petri-dish"] header,
+      [data-theme="surgical-scrub"] header,
+      [data-theme="champion-gold"] header,
+      [data-theme="neon-virus"] header {
+        background: var(--bg-primary) !important;
+      }
+      /* Force opaque backgrounds on full-screen overlays for themes with transparent --bg-* */
+      [data-theme="biohazard"] [style*="z-index: 9999"],
+      [data-theme="petri-dish"] [style*="z-index: 9999"],
+      [data-theme="surgical-scrub"] [style*="z-index: 9999"],
+      [data-theme="champion-gold"] [style*="z-index: 9999"],
+      [data-theme="neon-virus"] [style*="z-index: 9999"] {
+        background-color: var(--bg-primary) !important;
       }
 
       main {
@@ -1642,6 +1656,8 @@
     <script src="./assets/profile-db-refresh.js?v=20260605d"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor.js?v=20260508d">
     <link rel="stylesheet" crossorigin href="./assets/index.css?v=20260508d">
+    <link rel="stylesheet" crossorigin href="./assets/qbank.css?v=20260508d">
+    <!--APP_VERSION-->
 </head>
   <body>
     <div id="root">
