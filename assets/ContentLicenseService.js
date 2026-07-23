@@ -1,1 +1,0 @@
-const contentLicenseService={checkLicense:()=>"valid",refreshLicense:async()=>null,buildLicenseFromSubscription:()=>({}),stampLicenseOnDownload:e=>e,updateManifestLicense:e=>e,clearCache(){}};export{contentLicenseService};
