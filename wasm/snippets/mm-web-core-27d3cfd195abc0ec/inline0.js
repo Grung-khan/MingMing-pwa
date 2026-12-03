@@ -1,0 +1,1 @@
+export function mmJsQuery(e,r){const t=globalThis.__mmSqliteQuery;if("function"!=typeof t)throw new Error("mm-sqlite-query-unavailable");return t(e,r)}

@@ -1,1 +1,1 @@
-import{isElectron,isTauri}from"./platform.js";function qe(e){return!isElectron()&&!isTauri()||window.location.href.includes("localhost")?e:`app://${e.replace(/^\.?\/+/,"")}`}function ze(e){return qe(e)}function We(e){return qe(`icons/${e}`)}export{qe,ze,We};
+import{isElectron,isTauri}from"./platform.js";function assetUrl(r){return!isElectron()&&!isTauri()||window.location.href.includes("localhost")?r:`/${r.replace(/^\.?\/+/,"")}`}function iconUrl(r){return assetUrl(r)}function iconPath(r){return assetUrl(`icons/${r}`)}export{assetUrl,iconUrl,iconPath};
