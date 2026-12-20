@@ -1,0 +1,1 @@
+const NAV_MODES=Object.freeze({Home:0,ArticleReview:3,SessionSetup:5,Profile:6,Qbanks:13,Flashcards:14,Notebook:16,ResourceManagement:17});export{NAV_MODES};

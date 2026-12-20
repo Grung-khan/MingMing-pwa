@@ -1,0 +1,1 @@
+function parseVersion(r){return String(r||"").replace(/^v/i,"").split("-")[0].split(".").map(function(r){return parseInt(r,10)||0})}function isNewer(r,e){const n=parseVersion(r),t=parseVersion(e),i=Math.max(n.length,t.length);for(let r=0;r<i;r++){const e=n[r]||0,i=t[r]||0;if(e>i)return!0;if(e<i)return!1}return!1}export{parseVersion,isNewer};

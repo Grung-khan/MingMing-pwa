@@ -1,0 +1,1 @@
+export function keyMatchesAnySegment(e,r){const n=String(e??"");return!!n&&(Array.isArray(r)?r:[r]).some(e=>{if(null==e||""===e)return!1;const r=String(e).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp(`(^|_)${r}(_|$)`).test(n)})}

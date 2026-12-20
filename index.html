@@ -14,10 +14,6 @@
 
     <!-- CRITICAL: Force mobile viewport - must be inline to prevent override -->
 
-    <!-- Security headers for Google Sign-In -->
-    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin-allow-popups" />
-    <meta http-equiv="Cross-Origin-Embedder-Policy" content="unsafe-none" />
-
     <meta http-equiv="Referrer-Policy" content="no-referrer-when-downgrade" />
 
     <!-- PWA Meta Tags -->
@@ -40,51 +36,33 @@
 
     <link rel="stylesheet" href="./assets/fonts.css" />
 
-    <!-- Theme initialization script - runs before React loads -->
+    <!-- Theme initialization script - runs before React loads.
+         Only the attribute is set here; the palette (and the boot
+         background) lives in mm-ui-legacy.css so a new theme never
+         needs a second colour map. -->
     <script>
       (function () {
-        // Read theme from localStorage (MM_theme key)
-        const savedTheme = localStorage.getItem('MM_theme') || 'dark';
-
-        // Apply theme immediately to prevent flash
-        document.documentElement.setAttribute('data-theme', savedTheme);
-
-        // Set initial background color based on theme
-        const themeColors = {
-          dark: '#0d1117',
-          light: '#f6f8fa',
-          'surgical-scrub': '#0f1419',
-          'champion-gold': '#1a1409',
-        };
-
-        const bgColor = themeColors[savedTheme] || themeColors['dark'];
-        document.documentElement.style.backgroundColor = bgColor;
-        if (document.body) {
-          document.body.style.backgroundColor = bgColor;
-        }
+        document.documentElement.setAttribute(
+          'data-theme',
+          localStorage.getItem('MM_theme') || 'light'
+        );
       })();
     </script>
 
     <!-- Note: React is bundled by Vite, no importmap needed -->
-    <!-- Medical Content Styles -->
-    <link rel="stylesheet" href="./assets/medical-content.css" />
-
     <!-- Homescreen redesign styles -->
     <link rel="stylesheet" href="./assets/homescreen.css" />
     <!-- Library adapter & reader styles (must load for themed article rendering) -->
     <link rel="stylesheet" href="./assets/ArticleMode.css" />
     <link rel="stylesheet" href="./assets/DatabaseReaderAdapter.css" />
     <!-- Runtime bridge + local data plumbing + SW bootstrap (extracted to asset) -->
-    <script src="./assets/bootstrap.js"></script>
+    <script defer src="./assets/bootstrap.js"></script>
 
-
-    <!-- Local settings menu for standalone/offline build -->
-    <script src="./assets/local-menu.js?v=20260510a"></script>
 
     <!-- Use patched JS files -->
     <script type="module" crossorigin src="./assets/index.js"></script>
     <!-- DOM-level image recovery: error handler, MutationObserver, periodic scanner -->
-    <script src="./assets/image-observers.js?v=20260722a"></script>
+    <script defer src="./assets/image-observers.js?v=20260722a"></script>
   <script type="module" src="./assets/update-checker.js"></script>
   <script type="module" src="./assets/pwa-update.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor.js">
@@ -96,7 +74,7 @@
     <link rel="stylesheet" href="./assets/qbank.css?v=20260508d">
     <link rel="stylesheet" href="./assets/mm-ui-legacy.css">
     <link rel="stylesheet" href="./assets/content-fonts.css">
-    <script>window.__APP_VERSION__ = "0.15.0-pwa";</script>
+    <script>window.__APP_VERSION__ = "0.15.1-pwa";</script>
 <script>(function(){
   if(location.search.includes('inspect')||location.hash.includes('inspect'))return;
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
