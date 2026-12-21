@@ -1167,6 +1167,18 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --wrong-answer-bg: #F8E9E6;
         --hammer-filter: none;
         --answer-choice-text: var(--text-primary);
+        /* Accent foregrounds. The accent is orange, so accent-backed controls
+           need dark ink: the default white sits at 2.85:1. */
+        --mm-accent-ink: #000000;
+        --primary-foreground: #FFFFFF;
+        --accent-foreground: #24292F;
+      }
+      :root[data-theme='dark'] {
+        /* The dark theme's accent is orange too: dark ink reads at 8.9:1,
+           white only 2.1:1. --primary stays the blue from index.css. */
+        --mm-accent-ink: #0D1117;
+        --primary-foreground: #0D1117;
+        --accent-foreground: #FFFFFF;
       }
       :root[data-theme='surgical-scrub'] {
         color-scheme: dark;
@@ -1202,6 +1214,8 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --quiz-correct-text: #66BB6A;
         --quiz-incorrect-bg: #3A1A1A;
         --quiz-incorrect-text: #EF5350;
+        /* The teal accent is mid-light: dark ink reads at 6.2:1, white 3.0:1. */
+        --mm-accent-ink: #0F1419;
 
         /* HSL bridge: compiled utilities in index.css consume
            hsl(var(--x)) triplets, which cannot read the hex tokens above. */
@@ -1285,6 +1299,8 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --quiz-correct-text: #4ADE80;
         --quiz-incorrect-bg: #3A1A18;
         --quiz-incorrect-text: #F87171;
+        /* Gold is a light accent: dark ink reads at 13.5:1, white 1.4:1. */
+        --mm-accent-ink: #171208;
 
         /* HSL bridge: compiled utilities in index.css consume
            hsl(var(--x)) triplets, which cannot read the hex tokens above. */
@@ -1942,7 +1958,8 @@ body.mm-lexi-active [class*="safe-header"][class*="fixed"][class*="top-0"] {
         --mm-shadow-3: 0 18px 44px color-mix(in srgb, var(--mm-shadow-color) 24%, transparent), 0 6px 14px color-mix(in srgb, var(--mm-shadow-color) 14%, transparent);
         --mm-lift: -3px;
         --mm-tilt: 6deg;
-        --mm-accent-ink: #FFFFFF;
+        /* Rose accent at 4.55:1 with the oxblood ink; white is 4.15:1. */
+        --mm-accent-ink: #171012;
         --mm-duration-fast: 150ms;
         --mm-duration-base: 240ms;
       }
@@ -5013,4 +5030,479 @@ html .mm-reader-nav-sidebar .mm-reader-nav-badge {
 }
 .mm-switch[data-state='unchecked'] {
   background: var(--bg-tertiary);
+}
+
+/* === Explanation pane tabs and AI tab ======================================
+   The same tab bar serves a split-pane column and an inline block inside the
+   page scroller. `--mm-exp-*` aliases the pane palette (the NBME tokens set by
+   the page theme) with the app tokens as fallback, so the AI tab never mixes
+   the two palettes. The mode class decides who owns the scrollbar: the pane
+   scrolls its thread, the inline mount lets the page scroll. */
+.mm-explanation-tabs {
+  --mm-exp-pad: 16px;
+  --mm-exp-fg: var(--nbme-fg, var(--text-primary));
+  --mm-exp-muted: var(--nbme-content-text, var(--text-secondary));
+  --mm-exp-border: var(--nbme-border, var(--border-color));
+  --mm-exp-surface: var(--nbme-content-bg, var(--bg-secondary));
+  --mm-exp-accent: var(--nbme-primary, var(--accent-primary));
+  /* Pinned accent foreground. A page colour re-points --primary-foreground to
+     the page background on the document root while a session is mounted, which
+     would leave accent-backed buttons (sent message, Generate, Send) with the
+     page background as text. --mm-accent-ink is theme-owned and never
+     re-pointed, so it stays paired with --accent-primary. */
+  --mm-exp-accent-ink: var(--mm-accent-ink, #FFFFFF);
+  /* The DB explanation sets these inline: the same family, size and line
+     height keeps AI prose visually identical to the official text. The size
+     is inherited from the pane container so a Preferences font-size change
+     moves both surfaces together. */
+  --mm-exp-font: var(--mm-content-font-family, Lato, -apple-system, BlinkMacSystemFont, 'segoe ui', 'avenir next', avenir, 'helvetica neue', helvetica, ubuntu, roboto, noto, arial, sans-serif);
+  --mm-exp-size: 1em;
+  --mm-exp-line: 1.65;
+}
+.mm-explanation-tabs--inline {
+  --mm-exp-pad: 0px;
+}
+.mm-explanation-tabs--pane {
+  --mm-exp-pad: 16px;
+}
+/* The classic light theme's session skin uses its blue --nbme-primary, not the
+   orange app accent: that pair's own foreground is the readable one. */
+:root[data-theme='light'] .nbme-quiz .mm-explanation-tabs {
+  --mm-exp-accent-ink: var(--nbme-primary-fg, #FFFFFF);
+}
+.mm-explanation-tabs-bar {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-inline: var(--mm-exp-pad);
+  border-bottom-width: 1px;
+}
+/* The bar may wrap at narrow widths: the tabs stay on one line and the
+   actions drop to their own line only when there is genuinely no room. */
+.mm-explanation-tabs--inline .mm-explanation-tabs-bar,
+.mm-explanation-tabs--pane .mm-explanation-tabs-bar {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.mm-explanation-tabs-tablist {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.mm-explanation-tab {
+  padding: 6px 10px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--mm-exp-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mm-explanation-tab:hover {
+  color: var(--mm-exp-fg);
+}
+.mm-explanation-tab[aria-selected='true'] {
+  color: var(--mm-exp-fg);
+}
+.mm-explanation-tab:focus-visible {
+  outline: 2px solid var(--mm-exp-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.mm-explanation-tab-actions {
+  min-width: 0;
+  flex-shrink: 0;
+  margin-left: auto;
+  /* The actions sit above the tab bar: keep them hit-testable even if a skin
+     disables pointer events on a decorative sibling. */
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+.mm-ai-tab-action,
+.mm-ai-library-power {
+  background: transparent;
+}
+/* Icon-only tab actions keep a 32px touch target at every width. */
+.mm-ai-tab-action {
+  min-width: 32px;
+  min-height: 32px;
+}
+/* In the split pane the thread sits directly under the tab bar, so its own
+   vertical padding is tightened by 4px to avoid a second visual gap. */
+.mm-explanation-tabs--pane .mm-ai-thread {
+  padding-block: 8px;
+}
+.mm-ai-tab-action:hover:not(:disabled),
+.mm-ai-library-power:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--mm-exp-fg) 10%, transparent);
+}
+.mm-ai-composer-input {
+  max-height: 6rem;
+}
+.mm-ai-composer-input::placeholder {
+  color: var(--mm-exp-muted);
+  opacity: 0.8;
+}
+/* The composer is one row: the compact library chip and its power toggle sit
+   left of the textarea. They only wrap above it when there is no room. */
+.mm-ai-composer {
+  padding-block: 6px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.mm-ai-composer-row {
+  min-width: 0;
+  row-gap: 6px;
+}
+.mm-ai-library-control {
+  flex: 0 0 auto;
+  max-width: 150px;
+  min-width: 0;
+}
+.mm-ai-library-select {
+  max-width: 150px;
+  background-color: var(--mm-exp-surface);
+  color: var(--mm-exp-fg);
+  border: 1px solid var(--mm-exp-border);
+}
+/* The option list of a native select is painted by the platform, not the
+   page: give it the opaque nav background or it flashes white in dark themes. */
+.mm-ai-library-select option,
+.mm-ai-library-select optgroup {
+  background-color: var(--nav-bg, var(--bg-secondary));
+  color: var(--text-primary);
+}
+.mm-ai-library-power[aria-pressed='true'] {
+  color: var(--mm-exp-accent);
+}
+.mm-ai-library-power[aria-pressed='false'] {
+  color: var(--mm-exp-muted);
+}
+/* No extra gap between the tab header, the thread and the composer. The
+   thread is the full-width scroll owner: it carries no inline padding, each
+   content row carries the one --mm-exp-pad, and sideways overflow is clipped
+   so the vertical scrollbar sits at the pane edge. Tables and code keep their
+   own horizontal scrollers (.mm-ai-table-wrap, .mm-ai-markdown pre). */
+.mm-ai-thread {
+  padding-block: 8px;
+  padding-inline: 0;
+  min-width: 0;
+  overflow-x: hidden;
+}
+.mm-ai-thread > * {
+  min-width: 0;
+  padding-inline: var(--mm-exp-pad, 0px);
+}
+.mm-ai-explanation-card {
+  margin-block: 0;
+}
+.mm-ai-explanation-card > :first-child {
+  margin-top: 0;
+}
+/* ---- AI answer and chat typography ----------------------------------------
+   AI text is read like the DB explanation but is React-rendered, so it is a
+   separate prose surface: same palette tokens, no .prose inheritance, and no
+   hardcoded px sizes (the pane container owns the size). */
+.mm-ai-markdown,
+.mm-ai-msg,
+.mm-ai-explanation {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  /* The app body disables selection on coarse pointers and the iOS callout;
+     AI answers opt back in like every other reading surface. */
+  -webkit-touch-callout: default;
+}
+.mm-ai-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mm-exp-font);
+  font-size: var(--mm-exp-size);
+  line-height: var(--mm-exp-line);
+  font-weight: 400;
+  color: var(--mm-exp-fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.mm-ai-markdown p {
+  margin: 0 0 0.75em;
+}
+.mm-ai-markdown > :last-child {
+  margin-bottom: 0;
+}
+.mm-ai-markdown ul,
+.mm-ai-markdown ol {
+  margin: 0.35em 0 0.75em;
+  padding-left: 1.35em;
+  list-style-position: outside;
+}
+.mm-ai-markdown ul {
+  list-style-type: disc;
+}
+.mm-ai-markdown ol {
+  list-style-type: decimal;
+}
+.mm-ai-markdown li {
+  margin: 0.15em 0;
+}
+.mm-ai-markdown li > p {
+  margin: 0;
+}
+.mm-ai-markdown li::marker {
+  color: var(--mm-exp-muted);
+}
+.mm-ai-markdown h1,
+.mm-ai-markdown h2,
+.mm-ai-markdown h3,
+.mm-ai-markdown h4,
+.mm-ai-markdown h5,
+.mm-ai-markdown h6 {
+  margin: 1em 0 0.35em;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+.mm-ai-markdown h1:first-child,
+.mm-ai-markdown h2:first-child,
+.mm-ai-markdown h3:first-child,
+.mm-ai-markdown h4:first-child,
+.mm-ai-markdown h5:first-child,
+.mm-ai-markdown h6:first-child {
+  margin-top: 0;
+}
+.mm-ai-markdown strong,
+.mm-ai-markdown b {
+  font-weight: 600;
+  color: var(--content-bold, inherit);
+}
+.mm-ai-markdown em {
+  font-style: italic;
+}
+.mm-ai-markdown a {
+  color: var(--content-link, var(--mm-exp-accent));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mm-ai-markdown a:hover {
+  color: var(--content-link-hover, var(--mm-exp-accent));
+}
+.mm-ai-markdown code {
+  padding: 0.1em 0.3em;
+  border: 1px solid var(--mm-exp-border);
+  border-radius: 4px;
+  background: var(--mm-exp-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+.mm-ai-markdown pre {
+  margin: 0 0 0.75em;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--mm-exp-border);
+  border-radius: 8px;
+  background: var(--mm-exp-surface);
+  -webkit-overflow-scrolling: touch;
+}
+.mm-ai-markdown pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: pre;
+}
+.mm-ai-markdown blockquote {
+  margin: 0 0 0.75em;
+  padding: 0.15em 0 0.15em 0.85em;
+  border-left: 3px solid var(--mm-exp-border);
+  color: var(--mm-exp-muted);
+}
+.mm-ai-markdown blockquote p {
+  margin: 0.25em 0;
+}
+.mm-ai-markdown hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--mm-exp-border);
+}
+.mm-ai-table-wrap {
+  margin: 0.75em 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--mm-exp-border);
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.mm-ai-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.mm-ai-table th,
+.mm-ai-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--mm-exp-border);
+  text-align: left;
+  vertical-align: top;
+}
+.mm-ai-table thead th {
+  background: var(--mm-exp-surface);
+  font-weight: 600;
+  color: var(--mm-exp-fg);
+}
+.mm-ai-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--mm-exp-surface) 65%, transparent);
+}
+.mm-ai-table tbody tr:hover {
+  background: color-mix(in srgb, var(--mm-exp-fg) 7%, transparent);
+}
+.mm-ai-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.mm-ai-table th + th,
+.mm-ai-table td + td {
+  border-left: 1px solid var(--mm-exp-border);
+}
+.mm-ai-mini-action:hover {
+  background: color-mix(in srgb, var(--mm-exp-fg) 10%, transparent);
+}
+.mm-ai-suggestion:hover {
+  background: color-mix(in srgb, var(--mm-exp-fg) 8%, transparent);
+}
+/* One AI highlight palette: the walkthrough marks and verified library quotes
+   share it. qbank.js reads the same variables with a literal fallback. */
+:root {
+  --mm-ai-highlight-bg:#fde047;
+  --mm-ai-highlight-fg:#000000;
+}
+.mm-ai-library-quote {
+  padding:1px 2px;
+  border-radius:2px;
+  background-color:var(--mm-ai-highlight-bg);
+  color:var(--mm-ai-highlight-fg);
+  transition:background-color 0.3s ease;
+}
+.mm-ai-quote-lines {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-top:0.35em;
+}
+.mm-ai-quote-line {
+  margin:0;
+  font-size:0.78em;
+  line-height:1.4;
+  color:var(--mm-exp-muted);
+}
+.mm-ai-markdown mark[data-highlight] {
+  color: #000;
+}
+
+/* === Reader AI pane: split column, desktop sheet, mobile full-screen =======
+   The pane is styled inline and through the shared mm-ai-* contract. These
+   rules only place it. --mm-exp-* is aliased here because the pane does not
+   live inside .mm-explanation-tabs and, when portaled for mobile, leaves the
+   reader's --reader-* scope (the fallbacks are the global app tokens). */
+.mm-reader-ai-pane {
+  --mm-exp-fg: var(--reader-text-primary, var(--text-primary));
+  --mm-exp-muted: var(--reader-text-secondary, var(--text-secondary));
+  --mm-exp-border: var(--reader-border-color, var(--border-color));
+  --mm-exp-surface: var(--reader-bg-secondary, var(--bg-secondary));
+  --mm-exp-accent: var(--reader-accent-primary, var(--accent-primary));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.mm-reader-ai-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  height: min(60vh, 560px);
+  overflow: hidden;
+  border-top: 1px solid var(--reader-border-color, var(--border-color));
+  border-radius: 14px 14px 0 0;
+  background: var(--reader-bg-primary, var(--bg-primary));
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.28);
+}
+.mm-reader-ai-sheet .mm-reader-ai-pane,
+.mm-reader-ai-fullscreen .mm-reader-ai-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-left: 0 !important;
+}
+.mm-reader-ai-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  background: var(--reader-bg-primary, var(--bg-primary));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mm-reader-ai-fullscreen .mm-reader-ai-header {
+  min-height: 48px;
+}
+
+/* Pinned selection chip. It is portaled into the AI pane because the pane has
+   no chip slot; flex order places it directly above the composer without
+   touching the pane's own DOM contract. */
+#reader-ai-chat > .mm-ai-composer {
+  order: 20;
+}
+.mm-reader-ai-selection-row {
+  order: 15;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 0;
+  background: var(--mm-exp-surface);
+}
+.mm-reader-ai-selection-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--mm-exp-border);
+  border-radius: 999px;
+  padding: 2px 4px 2px 8px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--mm-exp-muted);
+  background: var(--mm-exp-surface);
+}
+.mm-reader-ai-selection-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-reader-ai-selection-remove {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--mm-exp-muted);
+  background: transparent;
+}
+.mm-reader-ai-selection-remove:hover {
+  color: var(--mm-exp-fg);
+  background: var(--mm-exp-border);
 }
